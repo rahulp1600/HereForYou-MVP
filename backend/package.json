@@ -1,0 +1,25 @@
+{
+  "name": "hereforyou-ai-backend",
+  "version": "1.1.0",
+  "description": "Context-aware AI mentor and safety backend for HereForYou",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "hereforyou",
+    "express",
+    "openai",
+    "mental-health-support"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  }
+}

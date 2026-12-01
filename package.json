@@ -1,19 +1,16 @@
 {
-  "name": "hereforyou-ai-backend",
-  "version": "1.0.0",
-  "description": "AI mentor backend for HereForYou",
-  "main": "index.js",
-  "type": "module",
+  "name": "hereforyou",
+  "version": "1.1.0",
+  "private": true,
+  "description": "HereForYou — Context-aware AI mental health support companion (React/Vite + Express + Firebase)",
   "scripts": {
-    "start": "node index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "axios": "^1.13.2",
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.1.0"
+    "install:all": "npm --prefix ./backend install && npm --prefix ./frontend install",
+    "start:backend": "npm --prefix ./backend start",
+    "dev:backend": "npm --prefix ./backend run dev",
+    "dev:frontend": "npm --prefix ./frontend run dev",
+    "build:frontend": "npm --prefix ./frontend run build",
+    "test:backend": "npm --prefix ./backend test",
+    "test:frontend": "npm --prefix ./frontend test",
+    "test": "npm --prefix ./backend test && npm --prefix ./frontend test"
   }
 }

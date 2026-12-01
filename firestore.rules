@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /conversations/{conversationId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 100;
+
+        match /messages/{messageId} {
+          allow read, delete: if isOwner(userId);
+          allow create: if isOwner(userId)
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 4000
+            && request.resource.data.from in ['You', 'HereForYou AI'];
+          allow update: if false;
+        }
+      }
+
+      match /moods/{dateKey} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$')
+          && request.resource.data.dateKey == dateKey
+          && request.resource.data.moodId in ['great', 'okay', 'tired', 'low', 'anxious']
+          && request.resource.data.score is int
+          && request.resource.data.score >= 1
+          && request.resource.data.score <= 5;
+      }
+    }
+
+    // Deny all access outside authenticated user subtrees (including legacy global "chats").
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
